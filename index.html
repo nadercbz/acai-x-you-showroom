@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Açaí x You Showroom</title>
+<style>
+:root{
+  --bg:#12091a; --bg2:#1c1027; --card:#21132e; --line:#3a2650;
+  --text:#f6f0fb; --mute:#b9a7c9; --lila:#b56cff; --lime:#c9f25c; --gelb:#ffde3c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 10% -10%,#3b1a5a 0%,transparent 60%),radial-gradient(900px 500px at 110% 0%,#1f3a12 0%,transparent 55%),var(--bg)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px 80px}
+header{padding:48px 0 28px}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:700}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;font-weight:800;margin:10px 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--lila)}
+.intro{color:var(--mute);max-width:720px;font-size:17px;line-height:1.55}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mute)}
+.stat b{color:var(--text)}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 26px;position:sticky;top:0;z-index:5;padding:12px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.filter button{appearance:none;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:600 14px/1 inherit;padding:11px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+.filter button:hover{border-color:var(--lila)}
+.filter button[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#16081f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#5b3a7c}
+.vid{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65))}
+.vid .play i{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.vid .play i::before{content:"";margin-left:5px;border-left:20px solid #16081f;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.badge{position:absolute;top:12px;left:12px;font:700 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;padding:7px 9px;border-radius:8px;background:rgba(18,9,26,.8);backdrop-filter:blur(6px)}
+.badge.meta{color:var(--lime)} .badge.dji{color:var(--gelb)} .badge.mix{color:#ffb4f0}
+.dur{position:absolute;top:12px;right:12px;font:700 12px/1 inherit;padding:7px 9px;border-radius:8px;background:rgba(18,9,26,.8)}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nr{font:700 12px/1 inherit;color:var(--lila);letter-spacing:.06em}
+.titel{font-size:17px;font-weight:750;line-height:1.25}
+.hook{font-size:14px;color:var(--mute);line-height:1.4}
+.dl{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:var(--lime);text-decoration:none}
+.dl:hover{text-decoration:underline}
+footer{margin-top:56px;color:var(--mute);font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.info{padding:10px 12px 12px}.titel{font-size:15px}.hook{display:none}.vid .play i{width:48px;height:48px}.badge{font-size:9px;padding:5px 6px;top:8px;left:8px}.dur{font-size:10px;padding:5px 6px;top:8px;right:8px}}
+.tag{margin:42px 0 16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;scroll-margin-top:70px}
+.tag h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.01em}
+.tag .datum{font:700 13px/1 inherit;letter-spacing:.12em;color:var(--lime);text-transform:uppercase}
+.tag p{width:100%;color:var(--mute);font-size:15px;line-height:1.5;max-width:760px}</style></head><body><div class="wrap">
+<header><div class="kicker">Açaí x You · Spandau Arcaden</div><h1>Show<span>room</span></h1>
+<p class="intro">Alle Social Videos für TikTok und Instagram an einem Ort, sortiert nach Drehtag. 9:16, mit Hook, Untertiteln, gemastertem Ton und Farblook.</p>
+<div class="stats" id="stats"></div></header>
+<nav class="filter" id="filter" aria-label="Drehtage"></nav><main id="main"></main>
+<footer>Interne Vorschau von Shuto Crew für Açaí x You. Nicht öffentlich gelistet. Videos in Handy Qualität, Masterdateien in voller Qualität liegen im Projekt.</footer></div>
+<script>
+const TAGE = [{"key": "2026-12-03-v2", "datum": "3. Dezember 2026", "name": "Lieblingsbowl, Ruby und Marlon · Version 2", "text": "Neues Editing im Stil der Referenz Reels: Schlagwörter in der Açaí x You Schrift Unbounded, teils groß hinter der Person, Preise und Wörter direkt an der Bowl, gezeichnete Pfeile, schräge Typo Karten, Zooms und Untertitel mit farbigen Schlagwörtern.", "videos": [{"id": "01_Anastasias_Lieblingsbowl_V2", "titel": "So baut sie ihre Lieblingsbowl", "hook": "Anastasia zeigt Schicht für Schicht ihre Bowl", "kam": "dji", "dauer": 62, "pfad": "2026-12-03-v2/01_Anastasias_Lieblingsbowl_V2"}, {"id": "02_Eine_Bowl_sieben_Orte_V2", "titel": "Eine Bowl. Sieben Orte.", "hook": "Model mit der Bowl in der ganzen Mall", "kam": "dji", "dauer": 25, "pfad": "2026-12-03-v2/02_Eine_Bowl_sieben_Orte_V2"}, {"id": "03_Ruby_bestellt_ihre_Bowl_V2", "titel": "Ruby bestellt ihre erste Bowl", "hook": "Vom Bestellen bis zum ersten Löffel", "kam": "dji", "dauer": 60, "pfad": "2026-12-03-v2/03_Ruby_bestellt_ihre_Bowl_V2"}, {"id": "04_Das_ist_in_meiner_Bowl_V2", "titel": "Das ist in meiner Bowl", "hook": "Früchte, Chia, Crunch und ganz viele Soßen", "kam": "dji", "dauer": 31, "pfad": "2026-12-03-v2/04_Das_ist_in_meiner_Bowl_V2"}, {"id": "05_Wir_lassen_Fremde_probieren_V2", "titel": "Wir lassen Fremde probieren", "hook": "Ehrliche Meinung und ein Gutschein", "kam": "dji", "dauer": 53, "pfad": "2026-12-03-v2/05_Wir_lassen_Fremde_probieren_V2"}, {"id": "06_Danke_Spandau_V2", "titel": "Danke Spandau!", "hook": "Marlon: Ihr habt uns auseinandergenommen", "kam": "dji", "dauer": 32, "pfad": "2026-12-03-v2/06_Danke_Spandau_V2"}, {"id": "07_Neu_Frosties_mit_Bueno_V2", "titel": "Neu: Frosties mit Bueno-Soße", "hook": "Marlon stellt das neue Topping vor", "kam": "dji", "dauer": 32, "pfad": "2026-12-03-v2/07_Neu_Frosties_mit_Bueno_V2"}, {"id": "08_Neue_Sossen_und_Frosties_Special_V2", "titel": "Neue Soßen und Frosties Special", "hook": "Marlon: weiße Schoko, Dubai-Sauce, Frosties Crunch", "kam": "dji", "dauer": 22, "pfad": "2026-12-03-v2/08_Neue_Sossen_und_Frosties_Special_V2"}, {"id": "09_Johnny_baut_seine_Bowl_V2", "titel": "Johnny baut seine Lieblingsbowl", "hook": "Pistazio, Bueno und Layer für Layer voll", "kam": "dji", "dauer": 63, "pfad": "2026-12-03-v2/09_Johnny_baut_seine_Bowl_V2"}]}, {"key": "2026-12-03", "datum": "3. Dezember 2026", "name": "Lieblingsbowl, Ruby und Marlon", "text": "Anastasia baut ihre Lieblingsbowl, Ruby bestellt, wir lassen Fremde probieren, Marlon bedankt sich für die Eröffnung und stellt die Frosties vor.", "videos": [{"id": "01_Anastasias_Lieblingsbowl", "titel": "So baut sie ihre Lieblingsbowl", "hook": "Anastasia zeigt Schicht für Schicht ihre Bowl", "kam": "dji", "dauer": 62, "pfad": "2026-12-03/01_Anastasias_Lieblingsbowl"}, {"id": "02_Eine_Bowl_sieben_Orte", "titel": "Eine Bowl. Sieben Orte.", "hook": "Model mit der Bowl in der ganzen Mall", "kam": "dji", "dauer": 25, "pfad": "2026-12-03/02_Eine_Bowl_sieben_Orte"}, {"id": "03_Ruby_bestellt_ihre_Bowl", "titel": "Ruby bestellt ihre erste Bowl", "hook": "Vom Bestellen bis zum ersten Löffel", "kam": "dji", "dauer": 60, "pfad": "2026-12-03/03_Ruby_bestellt_ihre_Bowl"}, {"id": "04_Das_ist_in_meiner_Bowl", "titel": "Das ist in meiner Bowl", "hook": "Früchte, Chia, Crunch und ganz viele Soßen", "kam": "dji", "dauer": 31, "pfad": "2026-12-03/04_Das_ist_in_meiner_Bowl"}, {"id": "05_Wir_lassen_Fremde_probieren", "titel": "Wir lassen Fremde probieren", "hook": "Ehrliche Meinung und ein Gutschein", "kam": "dji", "dauer": 52, "pfad": "2026-12-03/05_Wir_lassen_Fremde_probieren"}, {"id": "06_Danke_Spandau", "titel": "Danke Spandau!", "hook": "Marlon: Ihr habt uns auseinandergenommen", "kam": "dji", "dauer": 32, "pfad": "2026-12-03/06_Danke_Spandau"}, {"id": "07_Neu_Frosties_mit_Bueno", "titel": "Neu: Frosties mit Bueno-Soße", "hook": "Marlon stellt das neue Topping vor", "kam": "dji", "dauer": 32, "pfad": "2026-12-03/07_Neu_Frosties_mit_Bueno"}, {"id": "08_Neue_Sossen_und_Frosties_Special", "titel": "Neue Soßen und Frosties Special", "hook": "Marlon: weiße Schoko, Dubai-Sauce, Frosties Crunch", "kam": "dji", "dauer": 22, "pfad": "2026-12-03/08_Neue_Sossen_und_Frosties_Special"}, {"id": "09_Johnny_baut_seine_Bowl", "titel": "Johnny baut seine Lieblingsbowl", "hook": "Pistazio, Bueno und Layer für Layer voll", "kam": "dji", "dauer": 63, "pfad": "2026-12-03/09_Johnny_baut_seine_Bowl"}]}, {"key": "2026-11-27", "datum": "27. November 2026", "name": "Eröffnungstag", "text": "Eröffnung in den Spandau Arcaden, gedreht mit der DJI Osmo und der Meta Brille (POV).", "videos": [{"id": "01_Und_das_ist_umsonst", "titel": "Und das ist umsonst?", "hook": "Sie dachte, es gibt was umsonst", "kam": "mix", "dauer": 30, "pfad": "2026-11-27/01_Und_das_ist_umsonst"}, {"id": "04_Erstes_Mal_Acai", "titel": "Erstes Mal Açaí", "hook": "Zum ersten Mal Açaí. Ehrliche Reaktion", "kam": "dji", "dauer": 20, "pfad": "2026-11-27/04_Erstes_Mal_Acai"}, {"id": "05_Was_hast_du_drauf", "titel": "Was hast du drauf?", "hook": "Jeder baut seine Bowl anders", "kam": "dji", "dauer": 28, "pfad": "2026-11-27/05_Was_hast_du_drauf"}, {"id": "07_Schlange_bis_ins_Edeka", "titel": "Schlange bis ins Edeka", "hook": "Eröffnung: Die Schlange ging bis ins Edeka", "kam": "dji", "dauer": 35, "pfad": "2026-11-27/07_Schlange_bis_ins_Edeka"}, {"id": "12_POV_So_entsteht_deine_Bowl", "titel": "So entsteht deine Bowl", "hook": "POV: So entsteht deine Açaí Bowl", "kam": "meta", "dauer": 30, "pfad": "2026-11-27/12_POV_So_entsteht_deine_Bowl"}, {"id": "13_POV_So_voll_war_die_Eroeffnung", "titel": "So voll war die Eröffnung", "hook": "POV: So voll war unsere Eröffnung", "kam": "meta", "dauer": 30, "pfad": "2026-11-27/13_POV_So_voll_war_die_Eroeffnung"}, {"id": "14_POV_Ich_frag_die_ersten_Kunden", "titel": "Die ersten Kunden", "hook": "POV: Ich frag die ersten Kunden aus", "kam": "meta", "dauer": 33, "pfad": "2026-11-27/14_POV_Ich_frag_die_ersten_Kunden"}]}];
+const LABEL = {meta:"Meta POV", dji:"DJI", mix:"DJI+Meta"};
+const alle = TAGE.flatMap(t=>t.videos), sek = alle.reduce((s,v)=>s+v.dauer,0);
+document.getElementById("stats").innerHTML = `<div class="stat"><b>${alle.length}</b> Videos</div><div class="stat"><b>${TAGE.length}</b> Drehtage</div><div class="stat"><b>${Math.floor(sek/60)}:${String(sek%60).padStart(2,"0")}</b> Minuten gesamt</div>`;
+const fmt = s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const main = document.getElementById("main"), nav = document.getElementById("filter");
+function zeigen(f){
+  main.innerHTML = "";
+  TAGE.filter(t=>f==="alle"||t.key===f).forEach(t=>{
+    const sec = document.createElement("section");
+    sec.innerHTML = `<div class="tag" id="t${t.key}"><span class="datum">${t.datum}</span><h2>${t.name}</h2><p>${t.text}</p></div><div class="grid"></div>`;
+    const grid = sec.querySelector(".grid");
+    t.videos.forEach(v=>{
+      const el = document.createElement("article"); el.className = "card";
+      el.innerHTML = `<div class="vid" role="button" tabindex="0" aria-label="${v.titel} abspielen"><img src="poster/${v.pfad}.jpg" alt="" loading="lazy"><div class="play"><i></i></div><span class="badge ${v.kam}">${LABEL[v.kam]}</span><span class="dur">${fmt(v.dauer)}</span></div>
+        <div class="info"><div class="nr">VIDEO ${v.id.slice(0,2)}</div><div class="titel">${v.titel}</div><div class="hook">${v.hook}</div><a class="dl" href="videos/${v.pfad}.mp4" download>Herunterladen</a></div>`;
+      const box = el.querySelector(".vid");
+      const start = ()=>{ if(box.querySelector("video")) return;
+        document.querySelectorAll(".vid video").forEach(x=>x.pause());
+        const vid = document.createElement("video"); vid.src = `videos/${v.pfad}.mp4`; vid.poster = `poster/${v.pfad}.jpg`;
+        vid.controls = true; vid.playsInline = true; vid.autoplay = true; vid.preload = "auto";
+        vid.addEventListener("play", ()=>document.querySelectorAll(".vid video").forEach(x=>{ if(x!==vid) x.pause(); }));
+        box.innerHTML = ""; box.appendChild(vid); box.style.cursor = "default"; };
+      box.addEventListener("click", start);
+      box.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); start(); }});
+      grid.appendChild(el);
+    });
+    main.appendChild(sec);
+  });
+}
+[["alle","Alle Drehtage"], ...TAGE.map(t=>[t.key, `${t.datum} · ${t.name}`])].forEach(([k,txt],i)=>{
+  const b = document.createElement("button"); b.textContent = txt; b.setAttribute("aria-pressed", i===0);
+  b.onclick = ()=>{ nav.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); zeigen(k); };
+  nav.appendChild(b);
+});
+zeigen("alle");
+</script></body></html>
